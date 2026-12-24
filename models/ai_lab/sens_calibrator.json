@@ -1,0 +1,31 @@
+{
+  "name": "sens_calibrator",
+  "version": "2.0",
+  "roadmap": [
+    "A10",
+    "A11"
+  ],
+  "inputs": [
+    "accuracy",
+    "kills_per_second",
+    "cm_360 of each trial"
+  ],
+  "output": "recommended cm/360 (formula, no model file)",
+  "method": "acc_x_kps/best",
+  "trial_multipliers": [
+    0.55,
+    0.75,
+    1.0,
+    1.35,
+    1.8
+  ],
+  "trial_seconds": 25.0,
+  "metrics": {
+    "median_err_current": 0.2827440514616064,
+    "median_err_method": 0.13883213447184262,
+    "heldout_err_current": 0.27231539262705895,
+    "heldout_err_method": 0.13142014767869248
+  },
+  "trained_on": "SIMULATED players only",
+  "seed": 12
+}

@@ -1,0 +1,49 @@
+{
+  "name": "focus_score",
+  "version": "2.0",
+  "roadmap": [
+    "R22",
+    "R30",
+    "R45",
+    "R46",
+    "R47"
+  ],
+  "inputs": [
+    "acc_w",
+    "rhythm",
+    "speed",
+    "kps_w"
+  ],
+  "output": "focus 0-100 from the last 10 s of play (formula, no model file)",
+  "game_heuristic": "100*(0.5*acc_w + 0.25*rhythm + 0.25*speed), missing parts skipped",
+  "fitted": {
+    "features": [
+      "acc_w",
+      "rhythm",
+      "speed",
+      "kps_w"
+    ],
+    "coef": [
+      0.8100115835249266,
+      0.177964767762377,
+      -0.42196763430985995,
+      0.013530884479103002
+    ],
+    "intercept": 0.32546538379240764,
+    "medians_for_missing": {
+      "acc_w": 0.7272727272727273,
+      "rhythm": 0.828884550498683,
+      "speed": 0.854916067146283,
+      "kps_w": 1.4
+    }
+  },
+  "metrics": {
+    "corr_next_acc_plain": 0.8561779409089378,
+    "corr_next_acc_heuristic": 0.8317841731038575,
+    "corr_next_acc_fitted": 0.8673437973840878,
+    "corr_heldout_fitted": 0.8632425926816576
+  },
+  "best_predictor": "fitted weights",
+  "trained_on": "SIMULATED players only",
+  "seed": 12
+}

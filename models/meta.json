@@ -1,0 +1,48 @@
+{
+  "features": [
+    "dpi",
+    "sensitivity",
+    "edpi",
+    "cm_360",
+    "accuracy",
+    "kills_per_second",
+    "mean_reaction_ms",
+    "best_streak",
+    "tracking_time_on_target_pct",
+    "mean_angular_error_deg",
+    "mean_shot_error_deg",
+    "n_targets",
+    "reach_rate",
+    "time_to_target_ms",
+    "target_kill_rate",
+    "mean_target_speed_mps",
+    "max_target_speed_mps",
+    "overshoot_rate",
+    "n_overshoot_targets",
+    "err_speed_corr",
+    "n_speed_targets",
+    "avg_fps",
+    "p99_frame_ms",
+    "skill_tag"
+  ],
+  "skills": [
+    "accuracy",
+    "reaction",
+    "tracking",
+    "strafing"
+  ],
+  "tiers": [
+    "beginner",
+    "intermediate",
+    "experienced"
+  ],
+  "eval": {
+    "tier_player_acc": 0.9166666666666666,
+    "tier_session_acc": 0.7926885701064322,
+    "tier_rules_baseline": 0.3333333333333333,
+    "improve_acc_mae": 0.045680631533973094,
+    "improve_persistence_mae": 0.07967483839374193,
+    "improve_rt_mae_ms": 461.8589702534529,
+    "improve_persistence_rt_mae_ms": 1228.5354526020997
+  }
+}

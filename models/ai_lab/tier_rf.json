@@ -1,0 +1,54 @@
+{
+  "name": "tier_rf",
+  "version": "1.0",
+  "roadmap": [
+    "R1",
+    "R12",
+    "R23",
+    "R26",
+    "R49",
+    "A5"
+  ],
+  "inputs": [
+    "dpi",
+    "sensitivity",
+    "edpi",
+    "cm_360",
+    "fov_h",
+    "accuracy",
+    "score",
+    "kills",
+    "misses",
+    "timeouts",
+    "kills_per_second",
+    "mean_reaction_ms",
+    "best_streak",
+    "tracking_time_on_target_pct",
+    "mean_angular_error_deg",
+    "mean_shot_error_deg",
+    "skill_tag_accuracy",
+    "skill_tag_reaction",
+    "skill_tag_strafing",
+    "skill_tag_tracking",
+    "preset_id_P1",
+    "preset_id_P2",
+    "preset_id_P3",
+    "preset_id_P4",
+    "preset_id_P5"
+  ],
+  "output": "tier probability + label",
+  "metrics": {
+    "session_acc": 0.8977835326376723,
+    "player_acc": 0.9816666666666667,
+    "majority_baseline": 0.37253408485033135,
+    "heldout_world_acc": 0.8908177249885793
+  },
+  "trained_on": "SIMULATED players only",
+  "training_date": "2026-12-11 21:11:05.545410+00:00",
+  "seed": 12,
+  "label_map": {
+    "beginner": 0,
+    "intermediate": 1,
+    "experienced": 2
+  }
+}

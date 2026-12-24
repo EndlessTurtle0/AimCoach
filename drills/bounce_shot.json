@@ -1,0 +1,71 @@
+{
+  "drill_id": "bounce_shot",
+  "name": "Bounce Shot",
+  "order": 19,
+  "skill_tag": "strafing",
+  "description": "A target ricochets around the wall like a ball and changes heading without warning.",
+  "options": {
+    "duration_s": 60,
+    "player_can_shoot": true
+  },
+  "targets": [
+    {
+      "body": "sphere",
+      "size_m": 0.6,
+      "lifetime_s": 0,
+      "maneuver": {
+        "type": "bounce",
+        "speed_mps": 4.0,
+        "turn_min_s": 1.5,
+        "turn_max_s": 3.0
+      },
+      "score": {
+        "kill": 100,
+        "miss": 0
+      }
+    }
+  ],
+  "spawner": {
+    "mode": "on_kill_chain",
+    "pattern": "random",
+    "max_alive": 1,
+    "distance_m": 10,
+    "width_m": 8,
+    "height_m": 4.5,
+    "center_dead_zone_pct": 0.1,
+    "delay_min_s": 0.0,
+    "delay_max_s": 0.1
+  },
+  "presets": {
+    "P1": {
+      "size_m": 0.9,
+      "speed_mps": 2.5,
+      "turn_min_s": 2.0,
+      "turn_max_s": 3.5
+    },
+    "P2": {
+      "size_m": 0.775,
+      "speed_mps": 4.125,
+      "turn_min_s": 1.7,
+      "turn_max_s": 3.025
+    },
+    "P3": {
+      "size_m": 0.65,
+      "speed_mps": 5.75,
+      "turn_min_s": 1.4,
+      "turn_max_s": 2.55
+    },
+    "P4": {
+      "size_m": 0.525,
+      "speed_mps": 7.375,
+      "turn_min_s": 1.1,
+      "turn_max_s": 2.075
+    },
+    "P5": {
+      "size_m": 0.4,
+      "speed_mps": 9.0,
+      "turn_min_s": 0.8,
+      "turn_max_s": 1.6
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "drill_id": "dodge_shot",
+  "name": "Dodge Shot",
+  "order": 18,
+  "skill_tag": "strafing",
+  "description": "The target sidesteps when your crosshair gets close. Aim ahead and catch it.",
+  "options": {
+    "duration_s": 60,
+    "player_can_shoot": true
+  },
+  "targets": [
+    {
+      "body": "sphere",
+      "size_m": 0.6,
+      "lifetime_s": 0,
+      "maneuver": {
+        "type": "dodge",
+        "dodge_trigger_deg": 2.0,
+        "dodge_distance_m": 1.2,
+        "dodge_cooldown_s": 1.2
+      },
+      "score": {
+        "kill": 100,
+        "miss": 0
+      }
+    }
+  ],
+  "spawner": {
+    "mode": "on_kill_chain",
+    "pattern": "random",
+    "max_alive": 1,
+    "distance_m": 10,
+    "width_m": 8,
+    "height_m": 4.5,
+    "center_dead_zone_pct": 0.1,
+    "delay_min_s": 0.0,
+    "delay_max_s": 0.1
+  },
+  "presets": {
+    "P1": {
+      "size_m": 0.9,
+      "dodge_trigger_deg": 2.0,
+      "dodge_distance_m": 1.0,
+      "dodge_cooldown_s": 1.4
+    },
+    "P2": {
+      "size_m": 0.775,
+      "dodge_trigger_deg": 2.625,
+      "dodge_distance_m": 1.3,
+      "dodge_cooldown_s": 1.175
+    },
+    "P3": {
+      "size_m": 0.65,
+      "dodge_trigger_deg": 3.25,
+      "dodge_distance_m": 1.6,
+      "dodge_cooldown_s": 0.95
+    },
+    "P4": {
+      "size_m": 0.525,
+      "dodge_trigger_deg": 3.875,
+      "dodge_distance_m": 1.9,
+      "dodge_cooldown_s": 0.725
+    },
+    "P5": {
+      "size_m": 0.4,
+      "dodge_trigger_deg": 4.5,
+      "dodge_distance_m": 2.2,
+      "dodge_cooldown_s": 0.5
+    }
+  }
+}

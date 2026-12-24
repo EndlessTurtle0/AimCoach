@@ -1,0 +1,71 @@
+{
+  "drill_id": "strafe_switch",
+  "name": "Strafe Switch",
+  "order": 17,
+  "skill_tag": "strafing",
+  "description": "Three strafing targets at once. Switch between them quickly and keep hitting.",
+  "options": {
+    "duration_s": 60,
+    "player_can_shoot": true
+  },
+  "targets": [
+    {
+      "body": "sphere",
+      "size_m": 0.6,
+      "lifetime_s": 0,
+      "maneuver": {
+        "type": "strafe",
+        "speed_mps": 2.5,
+        "turn_min_s": 0.8,
+        "turn_max_s": 1.6
+      },
+      "score": {
+        "kill": 100,
+        "miss": 0
+      }
+    }
+  ],
+  "spawner": {
+    "mode": "on_kill_chain",
+    "pattern": "random",
+    "max_alive": 3,
+    "distance_m": 10,
+    "width_m": 8,
+    "height_m": 4.5,
+    "center_dead_zone_pct": 0.1,
+    "delay_min_s": 0.0,
+    "delay_max_s": 0.1
+  },
+  "presets": {
+    "P1": {
+      "size_m": 0.9,
+      "speed_mps": 1.5,
+      "turn_min_s": 1.0,
+      "turn_max_s": 2.0
+    },
+    "P2": {
+      "size_m": 0.775,
+      "speed_mps": 2.625,
+      "turn_min_s": 0.825,
+      "turn_max_s": 1.675
+    },
+    "P3": {
+      "size_m": 0.65,
+      "speed_mps": 3.75,
+      "turn_min_s": 0.65,
+      "turn_max_s": 1.35
+    },
+    "P4": {
+      "size_m": 0.525,
+      "speed_mps": 4.875,
+      "turn_min_s": 0.475,
+      "turn_max_s": 1.025
+    },
+    "P5": {
+      "size_m": 0.4,
+      "speed_mps": 6.0,
+      "turn_min_s": 0.3,
+      "turn_max_s": 0.7
+    }
+  }
+}

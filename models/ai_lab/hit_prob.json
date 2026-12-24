@@ -1,0 +1,51 @@
+{
+  "name": "hit_prob",
+  "version": "1.0",
+  "roadmap": [
+    "R13",
+    "R48",
+    "R15",
+    "R37",
+    "R38",
+    "R14"
+  ],
+  "inputs": [
+    "size_m",
+    "distance_m",
+    "speed_mps",
+    "jump_deg",
+    "spawn_s",
+    "form_session",
+    "form_last5",
+    "n_resolved",
+    "prior_perf",
+    "maneuver_blink",
+    "maneuver_bounce",
+    "maneuver_dodge",
+    "maneuver_hop",
+    "maneuver_static",
+    "maneuver_strafe",
+    "preset_id_P1",
+    "preset_id_P2",
+    "preset_id_P3",
+    "preset_id_P4",
+    "preset_id_P5",
+    "skill_tag_accuracy",
+    "skill_tag_reaction",
+    "skill_tag_strafing"
+  ],
+  "output": "p_first_shot_hit",
+  "metrics": {
+    "roc_auc": 0.8944290068032015,
+    "geometry_only_auc": 0.6523728056930266,
+    "brier_cv": 0.11242511544428317,
+    "brier_constant": 0.18920529876142553,
+    "calibration_error": 0.0037200320878315396,
+    "heldout_world_auc": 0.900146022883982
+  },
+  "trained_on": "SIMULATED players only",
+  "training_date": "2026-12-11 21:17:04.737305+00:00",
+  "seed": 12,
+  "label": "target killed by the first shot fired at it",
+  "live_features": "form_session / form_last5 = share of ALREADY ended targets that were first-shot kills"
+}

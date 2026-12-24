@@ -1,0 +1,74 @@
+{
+  "drill_id": "reactive_follow",
+  "name": "Reactive Follow",
+  "order": 15,
+  "skill_tag": "tracking",
+  "description": "A target that fights back. Stay on it too long and it bursts away in a new direction.",
+  "options": {
+    "duration_s": 45,
+    "player_can_shoot": false
+  },
+  "targets": [
+    {
+      "body": "sphere",
+      "size_m": 0.7,
+      "lifetime_s": 0,
+      "maneuver": {
+        "type": "reactive",
+        "speed_mps": 2.0,
+        "amplitude_x_m": 3.2,
+        "amplitude_y_m": 1.4,
+        "react_after_s": 0.8,
+        "react_boost": 2.2
+      },
+      "score": {
+        "kill": 0,
+        "miss": 0,
+        "track_per_s": 100
+      }
+    }
+  ],
+  "spawner": {
+    "mode": "on_kill_chain",
+    "pattern": "random",
+    "max_alive": 1,
+    "distance_m": 10,
+    "width_m": 8,
+    "height_m": 4.5,
+    "center_dead_zone_pct": 0.0,
+    "delay_min_s": 0.0,
+    "delay_max_s": 0.1
+  },
+  "presets": {
+    "P1": {
+      "size_m": 0.9,
+      "speed_mps": 1.5,
+      "react_after_s": 1.0,
+      "react_boost": 1.8
+    },
+    "P2": {
+      "size_m": 0.8,
+      "speed_mps": 2.25,
+      "react_after_s": 0.838,
+      "react_boost": 2.0
+    },
+    "P3": {
+      "size_m": 0.7,
+      "speed_mps": 3.0,
+      "react_after_s": 0.675,
+      "react_boost": 2.2
+    },
+    "P4": {
+      "size_m": 0.6,
+      "speed_mps": 3.75,
+      "react_after_s": 0.512,
+      "react_boost": 2.4
+    },
+    "P5": {
+      "size_m": 0.5,
+      "speed_mps": 4.5,
+      "react_after_s": 0.35,
+      "react_boost": 2.6
+    }
+  }
+}

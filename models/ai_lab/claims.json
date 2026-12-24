@@ -1,0 +1,192 @@
+[
+  {
+    "model": "tier_rf",
+    "what": "session tier accuracy",
+    "value": 0.8977835326376723,
+    "baseline": 0.37253408485033135,
+    "baseline_name": "majority class",
+    "gain": 0.525249447787341,
+    "min_gain": 0.05,
+    "passed": true
+  },
+  {
+    "model": "tier_rf",
+    "what": "tier accuracy on the held-out world",
+    "value": 0.8908177249885793,
+    "baseline": 0.36249428962996805,
+    "baseline_name": "majority class",
+    "gain": 0.5283234353586113,
+    "min_gain": 0.05,
+    "passed": true
+  },
+  {
+    "model": "forecast_acc",
+    "what": "next-session accuracy MAE",
+    "value": 0.11611165225909634,
+    "baseline": 0.1702862093579229,
+    "baseline_name": "best of persistence / mean-so-far",
+    "gain": 0.05417455709882657,
+    "min_gain": 0.005,
+    "passed": true
+  },
+  {
+    "model": "forecast_acc",
+    "what": "forecast MAE on the held-out world",
+    "value": 0.11603295523962669,
+    "baseline": 0.17072666490144317,
+    "baseline_name": "best baseline",
+    "gain": 0.054693709661816484,
+    "min_gain": 0.005,
+    "passed": true
+  },
+  {
+    "model": "sens_advisor",
+    "what": "gap MAE (model vs keep-as-is)",
+    "value": 0.12958599527615572,
+    "baseline": 0.3731296930900488,
+    "baseline_name": "predict no change",
+    "gain": 0.24354369781389307,
+    "min_gain": 0.01,
+    "passed": true
+  },
+  {
+    "model": "sens_advisor",
+    "what": "gap MAE (model vs the game's overshoot rule)",
+    "value": 0.12958599527615572,
+    "baseline": 0.3651355113837738,
+    "baseline_name": "overshoot rule",
+    "gain": 0.2355495161076181,
+    "min_gain": 0.005,
+    "passed": true
+  },
+  {
+    "model": "sens_advisor",
+    "what": "median |gap| after one damped step",
+    "value": 0.196495616564712,
+    "baseline": 0.31954421998365995,
+    "baseline_name": "before the step",
+    "gain": 0.12304860341894794,
+    "min_gain": 0.01,
+    "passed": true
+  },
+  {
+    "model": "sens_advisor",
+    "what": "held-world median |gap| after one step",
+    "value": 0.17763767282170878,
+    "baseline": 0.29606879121888213,
+    "baseline_name": "before the step",
+    "gain": 0.11843111839717335,
+    "min_gain": 0.01,
+    "passed": true
+  },
+  {
+    "model": "sens_calibration",
+    "what": "wizard (acc_x_kps/best) vs keeping the current setting",
+    "value": 0.13883213447184262,
+    "baseline": 0.2827440514616064,
+    "baseline_name": "keep current",
+    "gain": 0.1439119169897638,
+    "min_gain": 0.02,
+    "passed": true
+  },
+  {
+    "model": "sens_calibration",
+    "what": "same method on the held-out world",
+    "value": 0.13142014767869248,
+    "baseline": 0.27231539262705895,
+    "baseline_name": "keep current",
+    "gain": 0.14089524494836647,
+    "min_gain": 0.02,
+    "passed": true
+  },
+  {
+    "model": "hit_prob",
+    "what": "ROC-AUC vs geometry-only model",
+    "value": 0.8944290068032015,
+    "baseline": 0.6523728056930266,
+    "baseline_name": "size/distance/speed only",
+    "gain": 0.2420562011101749,
+    "min_gain": 0.02,
+    "passed": true
+  },
+  {
+    "model": "hit_prob",
+    "what": "Brier score vs constant",
+    "value": 0.11242511544428317,
+    "baseline": 0.18920529876142553,
+    "baseline_name": "constant rate",
+    "gain": 0.07678018331714236,
+    "min_gain": 0.005,
+    "passed": true
+  },
+  {
+    "model": "hit_prob",
+    "what": "calibration error (lower is better)",
+    "value": 0.0037200320878315396,
+    "baseline": 0.05,
+    "baseline_name": "0.05 limit",
+    "gain": 0.046279967912168464,
+    "min_gain": 0.0,
+    "passed": true
+  },
+  {
+    "model": "hit_prob",
+    "what": "held-world ROC-AUC",
+    "value": 0.900146022883982,
+    "baseline": 0.5,
+    "baseline_name": "chance",
+    "gain": 0.40014602288398204,
+    "min_gain": 0.1,
+    "passed": true
+  },
+  {
+    "model": "state_isolation_forest",
+    "what": "next-10s accuracy after an anomalous window",
+    "value": 0.6081012014210507,
+    "baseline": 0.6935570065688648,
+    "baseline_name": "normal windows",
+    "gain": 0.08545580514781403,
+    "min_gain": 0.02,
+    "passed": true
+  },
+  {
+    "model": "style_clusters",
+    "what": "silhouette score",
+    "value": 0.38719667735606567,
+    "baseline": 0.25,
+    "baseline_name": "0.25 rule of thumb",
+    "gain": 0.13719667735606567,
+    "min_gain": 0.0,
+    "passed": true
+  },
+  {
+    "model": "focus_score",
+    "what": "game heuristic vs plain window accuracy",
+    "value": 0.8317841731038575,
+    "baseline": 0.8561779409089378,
+    "baseline_name": "plain accuracy",
+    "gain": -0.02439376780508029,
+    "min_gain": 0.01,
+    "passed": false
+  },
+  {
+    "model": "focus_score",
+    "what": "fitted weights vs plain window accuracy",
+    "value": 0.8673437973840878,
+    "baseline": 0.8561779409089378,
+    "baseline_name": "plain accuracy",
+    "gain": 0.011165856475150004,
+    "min_gain": 0.01,
+    "passed": true
+  },
+  {
+    "model": "focus_score",
+    "what": "fitted weights on the held-out world",
+    "value": 0.8632425926816576,
+    "baseline": 0.8494928674377002,
+    "baseline_name": "plain accuracy",
+    "gain": 0.013749725243957345,
+    "min_gain": 0.01,
+    "passed": true
+  }
+]

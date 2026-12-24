@@ -1,0 +1,48 @@
+{
+  "name": "sens_advisor",
+  "version": "1.0",
+  "roadmap": [
+    "A10",
+    "A11",
+    "R20",
+    "R27",
+    "R36"
+  ],
+  "inputs": [
+    "log_cm",
+    "overshoot_rate",
+    "undershoot_rate",
+    "mean_corrections",
+    "mean_ttt_ms",
+    "perf",
+    "mean_shot_error_deg",
+    "mean_angular_error_deg",
+    "n_targets",
+    "skill_tag_accuracy",
+    "skill_tag_reaction",
+    "skill_tag_strafing",
+    "preset_id_P1",
+    "preset_id_P2",
+    "preset_id_P3",
+    "preset_id_P4",
+    "preset_id_P5"
+  ],
+  "output": "gap = log(natural cm360 / current cm360); positive = go slower (lower sensitivity)",
+  "metrics": {
+    "mae": 0.12958599527615572,
+    "keep_mae": 0.3731296930900488,
+    "rule_mae": 0.3651355113837738,
+    "median_gap_before": 0.31954421998365995,
+    "median_gap_after_step": 0.196495616564712,
+    "share_improved": 0.8525837367849026,
+    "share_harmed": 0.10908013042189507,
+    "experiment_median_abs_log_err": 0.3061399749020206,
+    "experiment_within_2x": 0.79625
+  },
+  "trained_on": "SIMULATED players only",
+  "training_date": "2026-12-11 21:12:10.530656+00:00",
+  "seed": 12,
+  "step_damping": 0.6,
+  "step_clip": 0.2,
+  "usage": "new_sensitivity = sensitivity / exp(clip(0.6*pred, -0.2, 0.2))"
+}

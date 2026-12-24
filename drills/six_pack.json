@@ -1,0 +1,65 @@
+{
+  "drill_id": "six_pack",
+  "name": "Six Pack",
+  "order": 2,
+  "skill_tag": "accuracy",
+  "description": "Six targets fill the wall. Clear all six to get a fresh set.",
+  "options": {
+    "duration_s": 60,
+    "player_can_shoot": true
+  },
+  "targets": [
+    {
+      "body": "sphere",
+      "size_m": 0.5,
+      "lifetime_s": 0,
+      "maneuver": {
+        "type": "static"
+      },
+      "score": {
+        "kill": 100,
+        "miss": 0
+      }
+    }
+  ],
+  "spawner": {
+    "mode": "grid",
+    "pattern": "random",
+    "max_alive": 1,
+    "distance_m": 10,
+    "width_m": 6,
+    "height_m": 3.2,
+    "center_dead_zone_pct": 0.0,
+    "delay_min_s": 0.0,
+    "delay_max_s": 0.3,
+    "grid_cols": 3,
+    "grid_rows": 2
+  },
+  "presets": {
+    "P1": {
+      "size_m": 0.8,
+      "delay_min_s": 0.3,
+      "delay_max_s": 0.5
+    },
+    "P2": {
+      "size_m": 0.675,
+      "delay_min_s": 0.237,
+      "delay_max_s": 0.412
+    },
+    "P3": {
+      "size_m": 0.55,
+      "delay_min_s": 0.175,
+      "delay_max_s": 0.325
+    },
+    "P4": {
+      "size_m": 0.425,
+      "delay_min_s": 0.112,
+      "delay_max_s": 0.238
+    },
+    "P5": {
+      "size_m": 0.3,
+      "delay_min_s": 0.05,
+      "delay_max_s": 0.15
+    }
+  }
+}

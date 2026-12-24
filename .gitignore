@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+data/
+playtest_out/
+build/
+dist/
+*.spec
+.venv/
+.build_venv/
+AimCoach-v2.1.0-models.zip

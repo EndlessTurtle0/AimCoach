@@ -1,0 +1,23 @@
+{
+  "name": "style_clusters",
+  "version": "1.0",
+  "roadmap": [
+    "A1",
+    "A4",
+    "A12",
+    "A13"
+  ],
+  "inputs": [
+    "acc",
+    "kps",
+    "tot",
+    "rt"
+  ],
+  "output": "cluster id",
+  "metrics": {
+    "silhouette": 0.38719667735606567
+  },
+  "trained_on": "SIMULATED players only",
+  "training_date": "2026-12-11 21:17:07.781167+00:00",
+  "seed": 12
+}

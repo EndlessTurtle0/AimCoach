@@ -1,0 +1,58 @@
+{
+  "drill_id": "long_range",
+  "name": "Long Range",
+  "order": 5,
+  "skill_tag": "accuracy",
+  "description": "Small targets far down the range. Steady hands beat fast hands here.",
+  "options": {
+    "duration_s": 60,
+    "player_can_shoot": true
+  },
+  "targets": [
+    {
+      "body": "sphere",
+      "size_m": 0.8,
+      "lifetime_s": 0,
+      "maneuver": {
+        "type": "static"
+      },
+      "score": {
+        "kill": 150,
+        "miss": 0
+      }
+    }
+  ],
+  "spawner": {
+    "mode": "on_kill_chain",
+    "pattern": "random",
+    "max_alive": 2,
+    "distance_m": 25,
+    "width_m": 20,
+    "height_m": 10,
+    "center_dead_zone_pct": 0.05,
+    "delay_min_s": 0.0,
+    "delay_max_s": 0.1
+  },
+  "presets": {
+    "P1": {
+      "size_m": 1.6,
+      "delay_max_s": 0.3
+    },
+    "P2": {
+      "size_m": 1.35,
+      "delay_max_s": 0.225
+    },
+    "P3": {
+      "size_m": 1.1,
+      "delay_max_s": 0.15
+    },
+    "P4": {
+      "size_m": 0.85,
+      "delay_max_s": 0.075
+    },
+    "P5": {
+      "size_m": 0.6,
+      "delay_max_s": 0.0
+    }
+  }
+}

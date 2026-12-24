@@ -1,0 +1,68 @@
+{
+  "drill_id": "speed_shift_follow",
+  "name": "Speed Shift Follow",
+  "order": 13,
+  "skill_tag": "tracking",
+  "description": "A target walks side to side and keeps changing speed. Match every change.",
+  "options": {
+    "duration_s": 45,
+    "player_can_shoot": false
+  },
+  "targets": [
+    {
+      "body": "sphere",
+      "size_m": 0.7,
+      "lifetime_s": 0,
+      "maneuver": {
+        "type": "patrol",
+        "axis": "x",
+        "speed_mps": 2.5,
+        "speed_var": 0.4,
+        "amplitude_x_m": 3.2
+      },
+      "score": {
+        "kill": 0,
+        "miss": 0,
+        "track_per_s": 100
+      }
+    }
+  ],
+  "spawner": {
+    "mode": "on_kill_chain",
+    "pattern": "random",
+    "max_alive": 1,
+    "distance_m": 10,
+    "width_m": 8,
+    "height_m": 4.5,
+    "center_dead_zone_pct": 0.0,
+    "delay_min_s": 0.0,
+    "delay_max_s": 0.1
+  },
+  "presets": {
+    "P1": {
+      "size_m": 0.9,
+      "speed_mps": 2.0,
+      "speed_var": 0.2
+    },
+    "P2": {
+      "size_m": 0.8,
+      "speed_mps": 3.0,
+      "speed_var": 0.325
+    },
+    "P3": {
+      "size_m": 0.7,
+      "speed_mps": 4.0,
+      "speed_var": 0.45
+    },
+    "P4": {
+      "size_m": 0.6,
+      "speed_mps": 5.0,
+      "speed_var": 0.575
+    },
+    "P5": {
+      "size_m": 0.5,
+      "speed_mps": 6.0,
+      "speed_var": 0.7
+    }
+  }
+}

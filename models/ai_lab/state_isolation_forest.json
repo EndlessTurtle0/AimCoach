@@ -1,0 +1,27 @@
+{
+  "name": "state_isolation_forest",
+  "version": "1.0",
+  "roadmap": [
+    "A6",
+    "A8",
+    "R6",
+    "R18",
+    "R31",
+    "R32",
+    "R33"
+  ],
+  "inputs": [
+    "window_accuracy",
+    "mean_angular_error_deg",
+    "overshoot_rate"
+  ],
+  "output": "anomaly flag",
+  "metrics": {
+    "contamination": 0.1,
+    "next10s_acc_anomalous": 0.6081012014210507,
+    "next10s_acc_normal": 0.6935570065688648
+  },
+  "trained_on": "SIMULATED players only",
+  "training_date": "2026-12-11 21:17:07.604437+00:00",
+  "seed": 12
+}

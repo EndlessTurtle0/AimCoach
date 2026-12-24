@@ -1,0 +1,242 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Aim Coach drill definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "drill_id",
+    "name",
+    "skill_tag",
+    "order",
+    "description",
+    "options",
+    "targets",
+    "spawner",
+    "presets"
+  ],
+  "properties": {
+    "drill_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "order": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "skill_tag": {
+      "enum": [
+        "accuracy",
+        "reaction",
+        "tracking",
+        "strafing"
+      ]
+    },
+    "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "duration_s",
+        "player_can_shoot"
+      ],
+      "properties": {
+        "duration_s": {
+          "type": "number",
+          "minimum": 5,
+          "maximum": 300
+        },
+        "max_kills": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "player_can_shoot": {
+          "type": "boolean"
+        }
+      }
+    },
+    "targets": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "body",
+          "size_m",
+          "lifetime_s",
+          "maneuver",
+          "score"
+        ],
+        "properties": {
+          "body": {
+            "enum": [
+              "sphere"
+            ]
+          },
+          "size_m": {
+            "type": "number",
+            "exclusiveMinimum": 0.02,
+            "maximum": 3
+          },
+          "lifetime_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "maneuver": {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "static",
+                  "strafe",
+                  "blink",
+                  "dodge",
+                  "orbit",
+                  "path",
+                  "patrol",
+                  "bounce",
+                  "hop",
+                  "reactive"
+                ]
+              }
+            }
+          },
+          "score": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kill"
+            ],
+            "properties": {
+              "kill": {
+                "type": "number",
+                "minimum": 0
+              },
+              "miss": {
+                "type": "number",
+                "maximum": 0
+              },
+              "timeout_penalty": {
+                "type": "number",
+                "minimum": 0
+              },
+              "track_per_s": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "spawner": {
+      "type": "object",
+      "required": [
+        "mode",
+        "distance_m",
+        "width_m",
+        "height_m"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "on_kill_chain",
+            "grid",
+            "wave",
+            "interval"
+          ]
+        },
+        "pattern": {
+          "enum": [
+            "random",
+            "web",
+            "far_flick"
+          ]
+        },
+        "max_alive": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "distance_m": {
+          "type": "number",
+          "minimum": 2,
+          "maximum": 40
+        },
+        "width_m": {
+          "type": "number",
+          "minimum": 1
+        },
+        "height_m": {
+          "type": "number",
+          "minimum": 1
+        },
+        "center_dead_zone_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.9
+        },
+        "delay_min_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "delay_max_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "grid_cols": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "grid_rows": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "wave_size": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 10
+        },
+        "min_jump_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "order_mode": {
+          "enum": [
+            "sequence"
+          ]
+        }
+      }
+    },
+    "presets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "patternProperties": {
+        "^P[1-5]$": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

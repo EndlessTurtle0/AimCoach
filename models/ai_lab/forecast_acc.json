@@ -1,0 +1,40 @@
+{
+  "name": "forecast_acc",
+  "version": "1.0",
+  "roadmap": [
+    "A2",
+    "A3",
+    "A9",
+    "R25"
+  ],
+  "inputs": [
+    "prev_accuracy",
+    "prev_score",
+    "n_sessions_so_far",
+    "mean_acc_so_far",
+    "skill_tag_accuracy",
+    "skill_tag_reaction",
+    "skill_tag_strafing",
+    "skill_tag_tracking",
+    "next_skill_tag_accuracy",
+    "next_skill_tag_reaction",
+    "next_skill_tag_strafing",
+    "next_skill_tag_tracking",
+    "next_preset_id_P1",
+    "next_preset_id_P2",
+    "next_preset_id_P3",
+    "next_preset_id_P4",
+    "next_preset_id_P5"
+  ],
+  "output": "next_accuracy",
+  "metrics": {
+    "model_mae": 0.11611165225909634,
+    "persistence_mae": 0.1948257606327173,
+    "mean_so_far_mae": 0.1702862093579229,
+    "band_90": 0.26170848458772455,
+    "band_coverage_heldout_players": 0.8961550583044438
+  },
+  "trained_on": "SIMULATED players only",
+  "training_date": "2026-12-11 21:11:48.375349+00:00",
+  "seed": 12
+}

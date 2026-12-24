@@ -1,0 +1,59 @@
+{
+  "drill_id": "blink_shot",
+  "name": "Blink Shot",
+  "order": 9,
+  "skill_tag": "reaction",
+  "description": "The target teleports to a new spot every moment. Hit it before it jumps again.",
+  "options": {
+    "duration_s": 60,
+    "player_can_shoot": true
+  },
+  "targets": [
+    {
+      "body": "sphere",
+      "size_m": 0.5,
+      "lifetime_s": 0,
+      "maneuver": {
+        "type": "blink",
+        "blink_interval_s": 1.4
+      },
+      "score": {
+        "kill": 100,
+        "miss": 0
+      }
+    }
+  ],
+  "spawner": {
+    "mode": "on_kill_chain",
+    "pattern": "random",
+    "max_alive": 1,
+    "distance_m": 10,
+    "width_m": 8,
+    "height_m": 4.5,
+    "center_dead_zone_pct": 0.1,
+    "delay_min_s": 0.0,
+    "delay_max_s": 0.1
+  },
+  "presets": {
+    "P1": {
+      "size_m": 0.8,
+      "blink_interval_s": 1.6
+    },
+    "P2": {
+      "size_m": 0.688,
+      "blink_interval_s": 1.375
+    },
+    "P3": {
+      "size_m": 0.575,
+      "blink_interval_s": 1.15
+    },
+    "P4": {
+      "size_m": 0.463,
+      "blink_interval_s": 0.925
+    },
+    "P5": {
+      "size_m": 0.35,
+      "blink_interval_s": 0.7
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "drill_id": "color_pick",
+  "name": "Color Pick",
+  "order": 8,
+  "skill_tag": "reaction",
+  "description": "Several targets appear but only the bright green one counts. Hitting grey decoys costs points.",
+  "options": {
+    "duration_s": 60,
+    "player_can_shoot": true
+  },
+  "targets": [
+    {
+      "body": "sphere",
+      "size_m": 0.5,
+      "lifetime_s": 4.0,
+      "maneuver": {
+        "type": "static"
+      },
+      "score": {
+        "kill": 100,
+        "miss": -25,
+        "timeout_penalty": 20
+      }
+    }
+  ],
+  "spawner": {
+    "mode": "wave",
+    "pattern": "random",
+    "max_alive": 1,
+    "distance_m": 10,
+    "width_m": 8,
+    "height_m": 4.5,
+    "center_dead_zone_pct": 0.1,
+    "delay_min_s": 0.2,
+    "delay_max_s": 0.5,
+    "wave_size": 4
+  },
+  "presets": {
+    "P1": {
+      "size_m": 0.8,
+      "wave_size": 3,
+      "lifetime_s": 4.0
+    },
+    "P2": {
+      "size_m": 0.7,
+      "wave_size": 4,
+      "lifetime_s": 3.45
+    },
+    "P3": {
+      "size_m": 0.6,
+      "wave_size": 4,
+      "lifetime_s": 2.9
+    },
+    "P4": {
+      "size_m": 0.5,
+      "wave_size": 5,
+      "lifetime_s": 2.35
+    },
+    "P5": {
+      "size_m": 0.4,
+      "wave_size": 6,
+      "lifetime_s": 1.8
+    }
+  }
+}

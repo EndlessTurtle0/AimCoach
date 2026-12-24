@@ -1,0 +1,66 @@
+{
+  "drill_id": "sequence_shot",
+  "name": "Sequence Shot",
+  "order": 10,
+  "skill_tag": "reaction",
+  "description": "Numbered targets appear. Shoot them in order, 1, 2, 3 and so on. Out of order costs points.",
+  "options": {
+    "duration_s": 60,
+    "player_can_shoot": true
+  },
+  "targets": [
+    {
+      "body": "sphere",
+      "size_m": 0.6,
+      "lifetime_s": 6.0,
+      "maneuver": {
+        "type": "static"
+      },
+      "score": {
+        "kill": 100,
+        "miss": -25,
+        "timeout_penalty": 25
+      }
+    }
+  ],
+  "spawner": {
+    "mode": "wave",
+    "pattern": "random",
+    "max_alive": 1,
+    "distance_m": 10,
+    "width_m": 7,
+    "height_m": 4,
+    "center_dead_zone_pct": 0.0,
+    "delay_min_s": 0.2,
+    "delay_max_s": 0.5,
+    "wave_size": 3,
+    "order_mode": "sequence"
+  },
+  "presets": {
+    "P1": {
+      "size_m": 0.9,
+      "wave_size": 3,
+      "lifetime_s": 7.0
+    },
+    "P2": {
+      "size_m": 0.787,
+      "wave_size": 4,
+      "lifetime_s": 6.125
+    },
+    "P3": {
+      "size_m": 0.675,
+      "wave_size": 4,
+      "lifetime_s": 5.25
+    },
+    "P4": {
+      "size_m": 0.562,
+      "wave_size": 4,
+      "lifetime_s": 4.375
+    },
+    "P5": {
+      "size_m": 0.45,
+      "wave_size": 5,
+      "lifetime_s": 3.5
+    }
+  }
+}

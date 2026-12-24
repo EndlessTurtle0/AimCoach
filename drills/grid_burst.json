@@ -1,0 +1,58 @@
+{
+  "drill_id": "grid_burst",
+  "name": "Grid Burst",
+  "order": 1,
+  "skill_tag": "accuracy",
+  "description": "Three targets on the wall at once. Hit one and a new one appears. Be fast and clean.",
+  "options": {
+    "duration_s": 60,
+    "player_can_shoot": true
+  },
+  "targets": [
+    {
+      "body": "sphere",
+      "size_m": 0.5,
+      "lifetime_s": 0,
+      "maneuver": {
+        "type": "static"
+      },
+      "score": {
+        "kill": 100,
+        "miss": 0
+      }
+    }
+  ],
+  "spawner": {
+    "mode": "on_kill_chain",
+    "pattern": "random",
+    "max_alive": 3,
+    "distance_m": 10,
+    "width_m": 8,
+    "height_m": 4.5,
+    "center_dead_zone_pct": 0.1,
+    "delay_min_s": 0.0,
+    "delay_max_s": 0.1
+  },
+  "presets": {
+    "P1": {
+      "size_m": 0.8,
+      "delay_max_s": 0.3
+    },
+    "P2": {
+      "size_m": 0.675,
+      "delay_max_s": 0.225
+    },
+    "P3": {
+      "size_m": 0.55,
+      "delay_max_s": 0.15
+    },
+    "P4": {
+      "size_m": 0.425,
+      "delay_max_s": 0.075
+    },
+    "P5": {
+      "size_m": 0.3,
+      "delay_max_s": 0.0
+    }
+  }
+}

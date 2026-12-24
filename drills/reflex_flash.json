@@ -1,0 +1,69 @@
+{
+  "drill_id": "reflex_flash",
+  "name": "Reflex Flash",
+  "order": 6,
+  "skill_tag": "reaction",
+  "description": "A target flashes up after a random wait and vanishes fast. React the moment you see it.",
+  "options": {
+    "duration_s": 60,
+    "player_can_shoot": true
+  },
+  "targets": [
+    {
+      "body": "sphere",
+      "size_m": 0.5,
+      "lifetime_s": 1.0,
+      "maneuver": {
+        "type": "static"
+      },
+      "score": {
+        "kill": 100,
+        "miss": 0,
+        "timeout_penalty": 20
+      }
+    }
+  ],
+  "spawner": {
+    "mode": "on_kill_chain",
+    "pattern": "random",
+    "max_alive": 1,
+    "distance_m": 10,
+    "width_m": 8,
+    "height_m": 4.5,
+    "center_dead_zone_pct": 0.1,
+    "delay_min_s": 0.6,
+    "delay_max_s": 2.0
+  },
+  "presets": {
+    "P1": {
+      "size_m": 0.8,
+      "lifetime_s": 1.4,
+      "delay_min_s": 0.7,
+      "delay_max_s": 2.2
+    },
+    "P2": {
+      "size_m": 0.688,
+      "lifetime_s": 1.188,
+      "delay_min_s": 0.625,
+      "delay_max_s": 1.95
+    },
+    "P3": {
+      "size_m": 0.575,
+      "lifetime_s": 0.975,
+      "delay_min_s": 0.55,
+      "delay_max_s": 1.7
+    },
+    "P4": {
+      "size_m": 0.463,
+      "lifetime_s": 0.762,
+      "delay_min_s": 0.475,
+      "delay_max_s": 1.45
+    },
+    "P5": {
+      "size_m": 0.35,
+      "lifetime_s": 0.55,
+      "delay_min_s": 0.4,
+      "delay_max_s": 1.2
+    }
+  }
+}

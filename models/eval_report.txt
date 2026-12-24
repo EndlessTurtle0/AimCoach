@@ -1,0 +1,19 @@
+Phase 2 model evaluation (SIMULATED training data - pipeline check only)
+
+sessions: 2161, players: 60
+
+Tier classifier (RandomForest), leave-one-player-out:
+  session-level accuracy : 79%
+  player-level accuracy  : 92%
+  rules baseline (Phase 1 ladder): 33%
+  player-level confusion matrix (rows=true, cols=pred):
+       begi    inte    expe
+    begi    18       2       0
+    inte     1      18       1
+    expe     0       1      19
+
+Improvement regressors, 5-fold CV grouped by player:
+  accuracy MAE : model 0.046 | persistence 0.080 | global 0.252
+  reaction MAE : model 462 ms | persistence 1229 | global 908 ms
+
+Simulated data: never present these numbers as real-player results.
