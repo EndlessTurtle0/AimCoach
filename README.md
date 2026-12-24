@@ -80,80 +80,6 @@ Everything is in the `data/` folder next to the game: `profiles.json`, `logs/` (
 consent and has no export button.
 Check logs with `python validate_log.py data\logs\*.jsonl`.
 
-## For Phase 2
-
-- `aim_coach/history.py` reads session summaries (header + footer) from logs. Features can be computed from the
-  full event stream with plain `json` per line.
-- `aim_coach/features.py` extracts the per-session feature row from one log (plan section 6.2): footer summaries
-  plus movement features from the 100 Hz samples — overshoot, time to reach the target, reach rate, speed context.
-- `python tools/build_dataset.py [logs_dir] --validate` builds the dataset: one CSV row per completed session
-  (`data/dataset/sessions.csv`), with `label` (self-reported level), `session_index` per player, and a README in
-  the output folder. `python tools/dataset_check.py` prints the per-level sanity table.
-- `python tools/train_models.py data/dataset/sessions.csv --out models` trains the Phase 2 models and writes
-  `models/` (tier_rf, improve_acc, improve_rt, meta.json, eval_report.txt). Evaluation is leave-one-PLAYER-out;
-  the report compares against the rules baseline and persistence, honestly. `notebooks/phase2_training.ipynb`
-  is the same pipeline as a step-by-step notebook (dataset overview, LOO evaluation, feature importances,
-  coach demos) — the file to open when explaining or retraining.
-- `aim_coach/recommender.py` is the runtime coach: loads `models/` with the game, and suggests (1) the drill to
-  practise next, (2) a preset step up when a drill is comfortable, (3) a step down when it went badly, and
-  (4) the **Sensitivity AI** screen (`aim_coach/sens_ai.py`): a sensitivity suggestion with its reasoning, built from
-  the player's overshoot evidence at the current setting, the skill-tier model and an accuracy forecast from the
-  improvement model, with same-feel values at other DPIs. A short hint also shows
-  on the pause screen from the live session state. Missing or stale models fall back to the Phase 1 rules ladder —
-  the game never blocks on the model.
-- `python tools/make_sample_logs.py data/dataset/sim_logs --players 60 --sessions 10` regenerates the SIMULATED
-  corpus the models were trained on (~2160 valid logs). The population embeds every signal the coach needs:
-  skill tiers, a stable weaker family per player, practice improvement with plateaus, a natural-vs-actual
-  cm/360 mismatch (too-fast setup -> overshoot, too-slow -> undershoot and long reach), and drill neglect.
-  Never present simulated data as real in the report.
-- `aim_coach/rules.py` holds the rule-based rating and difficulty ladder. It is the **baseline to beat**. To plug in
-  the trained model, replace `rules.recommend_preset` and the rating call sites (`coach_preset` and the results and
-  dashboard screens in `aim_coach/app.py`).
-- Training runs anywhere, including Google Colab: the ready bundle `aimcoach_train.zip` (next to the
-  game folder) holds the code, drill definitions, the 0.6 MB dataset CSV and the notebook — NOT the
-  1.3 GB log corpus. Rebuild it by zipping `aim_coach/`, `tools/`, `drills/`, `schema/`, `notebooks/`,
-  `validate_log.py`, `requirements.txt` and `data/dataset/sessions.csv`. On Colab: upload the zip in
-  the notebook's section 0 cell, then Run all. The cell pins the sklearn/joblib versions the game
-  machine runs, so the downloaded `models/*.joblib` load back into the game cleanly. The two demo
-  sections can regenerate a small simulated corpus on the Colab machine in ~4 minutes if wanted.
-- Self-reported level is a rough label. Evaluate on whole held-out players, never just held-out sessions.
-
-## Tests
-
-```
-python -m unittest discover -s tests -t .          # logic tests, no window needed
-xvfb-run -a -s "-screen 0 1280x720x24" python tools/playtest.py   # Linux: real-window playtest with screenshots
-```
-The playtest drives the real game window with a simulated player, walks every screen, takes screenshots,
-validates the logs it produced and checks the sample rate.
-
-## Verification status (be honest in the report)
-
-Verified automatically (Linux, virtual display, software rendering): all 20 drills play at P1, P3 and P5 and write
-valid logs, 100 Hz sampling is exact at 30 to 240 fps, pause and resume, results, dashboard, settings, profile,
-export (consent filter), no names in logs, a real-window session passes the validator, and the PyInstaller bundle
-starts (`--selftest`).
-
-**Not verified, needs a human on Windows:** how the mouse FEELS (capture, sensitivity scaling, no stutter), the real
-frame rate on your laptop, whether sounds play on your speakers (no sound device exists in the test environment), and
-the Windows `.exe` build itself (`BUILD_EXE.bat` uses the same PyInstaller steps that were tested on Linux, where the
-packaged game starts and finds all its drills, sounds and schema).
-
-## Layout
-
-```
-run_game.py            start the game
-validate_log.py        log checker
-aim_coach/             engine.py (drill logic), spawn.py (fair randomness), app.py (screens), fx.py, sfx.py, ...
-drills/  schema/       drill files and their JSON Schema
-BUILD_EXE.bat          one-click build of the shareable .exe zip
-PLAY_FROM_SOURCE.bat   one-click run from source
-tools/                 build_drills.py, mouse_test.py, make_sample_logs.py, playtest.py, make_sfx.py
-tests/  docs/          tests and the log format
-```
-
-Credits: Ursina (MIT) and Panda3D (BSD). Licence: MIT (see LICENSE).
-
 ## New in v2.1.0: AI insights
 
 - **Insights screen** (menu): skill radar chart, progress forecast, today's plan, weak spots, what the skill model looks
@@ -164,3 +90,5 @@ Credits: Ursina (MIT) and Panda3D (BSD). Licence: MIT (see LICENSE).
 - **AI timeline** after each drill: focus, accuracy and score over time with key moments.
 - **Sensitivity AI** screen, **crosshair presets and share codes**, typed settings, Low/Medium/High effects.
 - Full list, what is and is not built, and how each item works: `docs/AI_FEATURES.md`.
+
+Credits: Ursina (MIT) and Panda3D (BSD). Licence: MIT (see LICENSE).
